@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="TEST_PACKAGE">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+    <queries><package android:name="io.filerelay.ai"/></queries>
+    <application android:label="Relay test peer" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity android:name="testpeer.Peer" android:label="Relay test peer" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter><action android:name="android.intent.action.SEND"/><action android:name="android.intent.action.SEND_MULTIPLE"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="*/*"/></intent-filter>
+        </activity>
+        <provider android:name="testpeer.Samples" android:authorities="TEST_PACKAGE.samples" android:exported="false" android:grantUriPermissions="true"/>
+    </application>
+    <instrumentation android:name="testpeer.RoundTrip" android:targetPackage="TEST_PACKAGE" android:label="File relay integration tests"/>
+    <instrumentation android:name="testpeer.PlusRoundTrip" android:targetPackage="TEST_PACKAGE" android:label="Real plus-button event test"/>
+</manifest>
